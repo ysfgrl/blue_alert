@@ -1,0 +1,27 @@
+name: blue_alert
+description: "A new Flutter project."
+repository: 'https://github.com/ysfgrl/blue_alert.git'
+homepage: 'https://github.com/ysfgrl/blue_alert.git'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.7.2
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.5
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+flutter:
+  uses-material-design: true
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  web:
+  windows:
