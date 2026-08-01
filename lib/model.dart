@@ -9,8 +9,8 @@ enum MsgLevel{
   info
 }
 enum MsgType{
-  embed,
-  dialog,
+  alert,
+  notification,
 }
 enum MsgAlign{
   center,
@@ -34,7 +34,7 @@ class MsgModel{
     this.level = MsgLevel.info,
     this.align = MsgAlign.center,
     this.timeout = 1500,
-    this.type = MsgType.dialog
+    this.type = MsgType.alert
   }): id = Util.randKey();
 
   MsgModel.info(this.msg, {
@@ -46,7 +46,7 @@ class MsgModel{
         align = align ?? MsgAlign.center,
         level = MsgLevel.info,
         timeout = timeout ?? 1500,
-        type = type ?? MsgType.dialog,
+        type = type ?? MsgType.alert,
         id = Util.randKey();
 
   MsgModel.error(this.msg, {
@@ -58,7 +58,7 @@ class MsgModel{
         align = align ?? MsgAlign.center,
         level = MsgLevel.error,
         timeout = timeout ?? 1500,
-        type = type ?? MsgType.dialog,
+        type = type ?? MsgType.alert,
         id = Util.randKey();
 
   MsgModel.success(this.msg, {
@@ -70,7 +70,7 @@ class MsgModel{
         align = align ?? MsgAlign.center,
         level = MsgLevel.success,
         timeout = timeout ?? 1500,
-        type = type ?? MsgType.dialog,
+        type = type ?? MsgType.alert,
         id = Util.randKey();
 }
 

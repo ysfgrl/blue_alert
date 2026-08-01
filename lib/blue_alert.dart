@@ -11,8 +11,9 @@ export 'model.dart';
 export 'bloc/alert_bloc.dart';
 
 AlertBloc? _alert;
-AlertBloc get alert => _alert??=AlertBloc();
+AlertBloc get alert => _alert ??= AlertBloc();
 
+typedef AlertBuilder = Widget Function(MsgModel model);
 class AlertWidget extends StatelessWidget{
   final Widget child;
   final double? top;
@@ -21,7 +22,6 @@ class AlertWidget extends StatelessWidget{
   final double? bottom;
   final double width;
   final EdgeInsets padding;
-  final bool isGlobal;
   const AlertWidget({super.key,
     required this.child,
     this.top,
@@ -30,16 +30,7 @@ class AlertWidget extends StatelessWidget{
     this.bottom,
     this.width = 250,
     required this.padding,
-  }): isGlobal = true;
-  const AlertWidget.local({super.key,
-    required this.child,
-    this.top,
-    this.left,
-    this.right,
-    this.bottom,
-    this.width = 250,
-    required this.padding,
-  }): isGlobal = false;
+  });
 
   static void add(AlertBloc bloc, MsgModel msg){
     bloc.add(AlertAddEvent(msg));
@@ -54,7 +45,7 @@ class AlertWidget extends StatelessWidget{
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: state.msg.entries.where((element) {
-            return element.value.type == MsgType.embed;
+            return element.value.type == MsgType.alert;
           },).map((e) => _BlueMsgWidget(e.value,(key) {
             alert.add(AlertRemoveEvent(key));
           }, key: Key(e.key),)).toList(),
@@ -65,17 +56,6 @@ class AlertWidget extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
-    if(isGlobal){
-      return _build(context);
-    }else{
-      return BlocProvider<AlertBloc>(
-        create: (context) => AlertBloc(),
-        child: _build(context),
-      );
-    }
-  }
-
-  Widget _build(BuildContext context){
     return Stack(
       children: [
         Positioned(child: child),
@@ -90,7 +70,6 @@ class AlertWidget extends StatelessWidget{
               child: SizedBox(
                 width: width,
                 child: BlocBuilder<AlertBloc, AlertState>(
-                  bloc: isGlobal ? alert : null,
                   builder: (context, state) {
                     if(state.msg.isEmpty) {
                       return SizedBox();
@@ -98,15 +77,10 @@ class AlertWidget extends StatelessWidget{
                     return Column(
                       mainAxisSize: MainAxisSize.min,
                       children: state.msg.entries.where((element) {
-                        return element.value.type == MsgType.dialog;
+                        return element.value.type == MsgType.alert;
                       },).map((e) => _BlueMsgWidget(e.value, (id) {
-                        if(isGlobal) {
-                          alert.add(AlertRemoveEvent(id));
-                        }else {
-                          context.read<AlertBloc>().add(AlertRemoveEvent(id));
-                        }
-                      },
-                        key: Key(e.key),)).toList(),
+                        alert.add(AlertRemoveEvent(id));
+                      }, key: Key(e.key),)).toList(),
                     );
                   },
                 ),
